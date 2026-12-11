@@ -1,0 +1,15 @@
+# Archivos de diseño y fuentes originales (no necesarios en producción)
+*.ai
+*.zip
+*.pdf
+desktop.ini
+Captura de pantalla*.png
+731754699_*.jpg
+imagen q va para fondo.jpg
+
+# Base local de pruebas y entorno
+data/
+.env
+.env.local
+node_modules/
+.vercel/

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HALO Estilistas — Córdoba | Turnos Online</title>
+  <meta name="description" content="HALO Estilistas en Córdoba: Paseo del Jockey, Patio Olmos y Urca. Balayage, mechas, alisados, cortes y tratamientos. Reservá tu turno online." />
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Barra de navegación delimitada por líneas finas (sube desde abajo hasta quedar sticky arriba) -->
+  <nav class="site-nav" id="siteNav" aria-label="Navegación principal">
+    <div class="site-nav-inner">
+      <a href="#inicio" class="nav-mobile-brand" aria-label="HALO Estilistas Inicio">HALO</a>
+      <button type="button" class="nav-mobile-toggle" id="navMobileToggle" aria-expanded="false" aria-controls="navLinks">
+        Menú
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#turnos">TURNOS</a></li>
+        <li><a href="#servicios">SERVICIOS</a></li>
+        <li><a href="#nosotros">NOSOTROS</a></li>
+        <li><a href="#ubicacion">UBICACIÓN</a></li>
+        <li><a href="#contacto">CONTACTO</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Secuencia de inicio animada: Pantalla negra con Logo HALO ESTILISTAS -> Sube menú -> Revela Hero -->
+  <section class="intro-sequence" id="inicio" aria-label="Portada HALO Estilistas">
+    <div class="intro-sticky">
+
+      <!-- Paso 1 (Mesa 9): Pantalla en negro con Logo centrado -->
+      <div class="intro-splash" id="introSplash">
+        <div class="intro-logo-lockup" id="introLogoLockup">
+          <img src="assets/img/halo-logo-light.png" alt="HALO" class="intro-logo-img" />
+          <span class="intro-logo-sub">ESTILISTAS</span>
+        </div>
+        <button type="button" class="intro-scroll-hint" id="introScrollBtn" aria-label="Descubrir HALO Estilistas">
+          <span>Descubrir</span>
+          <span class="intro-scroll-line" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <!-- Paso 2 (Mesa 8): Hero Banner revelado -->
+      <div class="hero-layer" id="heroLayer">
+        <div class="hero-bg-photo" aria-hidden="true"></div>
+        <div class="hero-bg-vignette" aria-hidden="true"></div>
+        <div class="hero-grid-lines" aria-hidden="true"></div>
+        <div class="hero-bottom-line" aria-hidden="true"></div>
+
+        <div class="hero-content" id="heroContent">
+          <h1 class="hero-title">HALO</h1>
+          <p class="hero-lead">
+            Un espacio pensado para renovar tu imagen, cuidar la salud de tu cabello y resaltar tu identidad
+          </p>
+          <div class="hero-cta-wrap">
+            <a href="#turnos" class="btn-halo" id="heroCtaBtn">AGENDAR TURNO <span class="btn-arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <!-- Banner animado inferior HALO ESTILISTAS (20 ítems por grupo para loop infinito sin huecos en cualquier pantalla) -->
+        <div class="hero-marquee" aria-hidden="true">
+          <div class="hero-marquee-track">
+            <div class="hero-marquee-group">
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+            </div>
+            <div class="hero-marquee-group">
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+              <span class="hero-marquee-item"><img src="assets/img/halo-logo-light.png" alt="" /><span>ESTILISTAS</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECCIÓN TURNOS (Sistema de reservas centralizado 3 sucursales + seña 10%) -->
+  <section class="halo-section halo-section--cream" id="turnos" data-nav-theme="light">
+    <div class="turnos-bg-stage" aria-hidden="true">
+      <div class="turnos-bg-sticky"></div>
+    </div>
+    <div class="section-frame">
+      <div class="section-header reveal-up">
+        <h2 class="section-title section-title--booking">AGENDAR TURNOS</h2>
+        <p class="section-desc">
+          Elegí tu sucursal, seleccioná el servicio, estilista (o cualquiera disponible), día y horario. La confirmación requiere una seña previa del 10% del valor del servicio.
+        </p>
+      </div>
+
+      <!-- Selector de Sucursal centralizado -->
+      <div class="branch-selector-wrap">
+        <span class="branch-selector-label">Seleccioná tu sucursal</span>
+        <div class="branch-selector-grid" id="branchSelectorGrid" role="radiogroup" aria-label="Sucursales HALO Estilistas"></div>
+      </div>
+
+      <div class="booking-steps-bar" id="bookingStepsBar">
+        <button type="button" class="step-pill active" data-step="1">
+          <span class="step-pill-num">1</span>
+          <span>Servicio</span>
+        </button>
+        <button type="button" class="step-pill" data-step="2">
+          <span class="step-pill-num">2</span>
+          <span>Estilista, Día y Hora</span>
+        </button>
+        <button type="button" class="step-pill" data-step="3">
+          <span class="step-pill-num">3</span>
+          <span>Datos y Seña (10%)</span>
+        </button>
+      </div>
+
+      <div class="booking-shell" id="bookingShell">
+        <div class="booking-main-card" id="bookingMain"></div>
+
+        <aside class="booking-summary-card" aria-label="Resumen de tu reserva">
+          <h3 class="summary-title">Resumen del Turno</h3>
+          <div class="summary-row">
+            <span>Sucursal</span>
+            <strong id="sumBranch">HALO Paseo del Jockey</strong>
+          </div>
+          <div class="summary-row">
+            <span>Servicio</span>
+            <strong id="sumService">Sin seleccionar</strong>
+          </div>
+          <div class="summary-row">
+            <span>Valor / Tiempo</span>
+            <strong id="sumDuration">—</strong>
+          </div>
+          <div class="summary-row">
+            <span>Seña obligatoria (10%)</span>
+            <strong id="sumDeposit" class="summary-deposit-val">—</strong>
+          </div>
+          <div class="summary-row">
+            <span>Estilista</span>
+            <strong id="sumProfessional">Cualquiera disponible</strong>
+          </div>
+          <div class="summary-row">
+            <span>Día y Horario</span>
+            <strong id="sumDateTime">Sin seleccionar</strong>
+          </div>
+          <div class="summary-cta-wrap" id="summaryCtaWrap">
+            <button type="button" class="btn-halo btn-halo-dark btn-halo-sm btn-halo-block" id="btnSummaryNext" disabled>
+              ELEGIR ESTILISTA, DÍA Y HORA <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+          <p class="summary-note">
+            La seña del 10% se descuenta del valor total el día de tu turno. En feriados nacionales los salones permanecen cerrados.
+          </p>
+        </aside>
+      </div>
+    </div>
+    <div class="section-divider" aria-hidden="true"></div>
+  </section>
+
+  <!-- SECCIÓN SERVICIOS (Continuación fiel de la Mesa 10) -->
+  <section class="halo-section halo-section--light" id="servicios" data-nav-theme="light">
+    <div class="section-frame">
+      <div class="section-header">
+        <h2 class="section-title">Servicios</h2>
+        <p class="section-desc">
+          Promos vigentes y servicios disponibles en nuestras 3 sucursales de Córdoba: Paseo del Jockey, Patio Olmos y Urca.
+        </p>
+      </div>
+
+      <!-- Tríptico fotográfico exacto a la Mesa 10 -->
+      <div class="services-triptych">
+        <button type="button" class="service-photo-card" data-jump-category="color">
+          <div class="service-photo-wrap">
+            <img src="assets/img/servicio-1.webp" alt="Mechas Highlights y Balayage en HALO Estilistas" loading="lazy" />
+          </div>
+          <div class="service-photo-meta">
+            <h3>Color &amp; Mechas</h3>
+          </div>
+        </button>
+
+        <button type="button" class="service-photo-card" data-jump-category="corte">
+          <div class="service-photo-wrap">
+            <img src="assets/img/servicio-2.webp" alt="Corte, ondas y peinados en HALO Estilistas" loading="lazy" />
+          </div>
+          <div class="service-photo-meta">
+            <h3>Corte &amp; Peinado</h3>
+          </div>
+        </button>
+
+        <button type="button" class="service-photo-card" data-jump-category="alisados">
+          <div class="service-photo-wrap">
+            <img src="assets/img/servicio-3.webp" alt="Alisado Luminoliss, XShine y Nanoplastia en HALO Estilistas" loading="lazy" />
+          </div>
+          <div class="service-photo-meta">
+            <h3>Alisados &amp; Tratamientos</h3>
+          </div>
+        </button>
+      </div>
+
+      <!-- Catálogo completo por categorías -->
+      <div class="catalog-tabs" id="servicesCatalogTabs" role="tablist" aria-label="Categorías de servicios"></div>
+      <div class="services-catalog-grid" id="servicesCatalogGrid" data-lenis-prevent></div>
+    </div>
+    <div class="section-divider" aria-hidden="true"></div>
+  </section>
+
+  <!-- SECCIÓN NOSOTROS + RESEÑAS REALES -->
+  <section class="halo-section halo-section--dark" id="nosotros" data-nav-theme="dark">
+    <div class="section-frame">
+      <div class="section-header">
+        <span class="section-eyebrow">Identidad</span>
+        <h2 class="section-title">Nosotros</h2>
+      </div>
+
+      <div class="about-pillars-grid">
+        <div class="about-pillar-card">
+          <h3>Diagnóstico Real</h3>
+          <p>Evaluamos la salud y el historial de tu cabello antes de cada servicio para recomendarte el camino ideal.</p>
+        </div>
+        <div class="about-pillar-card">
+          <h3>Marcas Profesionales</h3>
+          <p>Trabajamos con K18, XPLEX, Hairssime, Hermetique, Luminoliss, XShine, Prolaccio y fórmulas con y sin formol.</p>
+        </div>
+        <div class="about-pillar-card">
+          <h3>Experiencia HALO</h3>
+          <p>Atención cercana, prolijidad en cada detalle y un equipo de estilistas en formación continua.</p>
+        </div>
+      </div>
+
+      <!-- Reseñas reales de clientes (Google Maps) -->
+      <div class="reviews-heading">
+        <h3>Experiencias en Google Maps</h3>
+        <span class="reviews-rating">★★★★★ · Valoración de nuestras clientas</span>
+      </div>
+
+      <div class="reviews-grid">
+        <article class="review-card">
+          <div>
+            <div class="review-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            <p class="review-text">
+              “Excelente trabajo!!! Me voy re feliz y conforme con mi pelo! El estilista que me atendió es Fer López! Un genio 10 de 10.”
+            </p>
+          </div>
+          <div class="review-author">
+            <strong>Daniela Santucci</strong>
+            <span>Servicio: Tintura de cabello · Reseña de Google</span>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div>
+            <div class="review-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            <p class="review-text">
+              “Me hice mechas y corte con Javi. Recomendadísimo! Un genio!! Me corrigió el color y me hizo un corte que siempre quise y nunca logré que me hicieran en otras peluquerías.”
+            </p>
+          </div>
+          <div class="review-author">
+            <strong>Sandra Santucho</strong>
+            <span>Servicio: Peluquería · Local Guide</span>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div>
+            <div class="review-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            <p class="review-text">
+              “Me atendió Soledad Irustia, la verdad una genia de las mejores. Me dejó divina y lo que yo quería. Amé el resultado!!! Gracias enormes!!”
+            </p>
+          </div>
+          <div class="review-author">
+            <strong>Lay Videla</strong>
+            <span>Reseña verificada de Google</span>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="section-divider" aria-hidden="true"></div>
+  </section>
+
+  <!-- SECCIÓN UBICACIÓN / SUCURSALES (3 sucursales oficiales) -->
+  <section class="halo-section halo-section--light" id="ubicacion" data-nav-theme="light">
+    <div class="section-frame">
+      <div class="section-header">
+        <span class="section-eyebrow">Nuestras 3 Sucursales en Córdoba</span>
+        <h2 class="section-title">Ubicación</h2>
+        <p class="section-desc">
+          Elegí tu salón más cercano para ver su dirección, horarios de atención, equipo de estilistas y reservar turno.
+        </p>
+      </div>
+
+      <div class="catalog-tabs" id="locationBranchTabs" role="tablist" aria-label="Sucursales HALO"></div>
+
+      <div class="location-grid" id="locationBranchDetail"></div>
+    </div>
+    <div class="section-divider" aria-hidden="true"></div>
+  </section>
+
+  <!-- SECCIÓN CONTACTO + FOOTER -->
+  <footer class="halo-section halo-section--dark" id="contacto" data-nav-theme="dark">
+    <div class="section-frame">
+      <div class="section-header">
+        <span class="section-eyebrow">Escribinos</span>
+        <h2 class="section-title">Contacto</h2>
+        <p class="section-desc">
+          ¿Tenés dudas sobre qué servicio elegir o querés asesoramiento previo? Comunicate con nuestro equipo.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <a href="https://wa.me/5493513079311?text=Hola%20HALO%20Estilistas!%20Quisiera%20hacer%20una%20consulta%20por%20turnos." target="_blank" rel="noopener" class="contact-card">
+          <span>HALO Call Center · Turnos</span>
+          <strong>+54 9 351 307-9311</strong>
+          <p>Central de turnos y consultas por WhatsApp para todas las sucursales.</p>
+        </a>
+
+        <a href="https://www.instagram.com/haloestilistas/" target="_blank" rel="noopener" class="contact-card">
+          <span>Instagram Oficial</span>
+          <strong>@haloestilistas</strong>
+          <p>Trabajos recientes de balayage, mechas highlights, alisados y novedades.</p>
+        </a>
+
+        <div class="contact-card">
+          <span>Teléfonos por Sucursal</span>
+          <strong>Jockey · Olmos · Urca</strong>
+          <p class="contact-branch-phones">
+            <a href="tel:+5493517357252">Paseo del Jockey: <span class="nowrap">351 735-7252</span></a>
+            <a href="tel:+5493515742485">Patio Olmos: <span class="nowrap">351 574-2485</span></a>
+            <a href="tel:+5493517452180">Urca: <span class="nowrap">351 745-2180</span></a>
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-brand">
+          <img src="assets/img/halo-logo-light.png" alt="HALO Estilistas" />
+          <span>Estilistas · Córdoba</span>
+        </div>
+
+        <div class="footer-links">
+          <span>© 2026 HALO Estilistas</span>
+          <a href="admin.html" class="footer-admin-link">Panel de Administración</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
