@@ -59,10 +59,11 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ configured: false, bookings: [] });
   }
 
-  const base = `${url.replace(/\/$/, '')}/rest/v1/halo_bookings`;
+  const cleanUrl = url.replace(/\/rest\/v1\/?$/i, '').replace(/\/$/, '');
+  const base = `${cleanUrl}/rest/v1/halo_bookings`;
   const headers = {
     apikey: key,
-    Authorization: `Bearer ${key}`,
+    ...(key.startsWith('eyJ') ? { Authorization: `Bearer ${key}` } : {}),
     'Content-Type': 'application/json',
     Prefer: 'return=representation'
   };
