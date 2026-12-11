@@ -973,53 +973,6 @@
     });
   }
 
-  function buildCalendarLinks(b, srv, br) {
-    const { cleanName } = formatServiceDisplay(srv);
-    const [y, m, d] = b.date.split('-').map(Number);
-    const [hh, mm] = b.time.split(':').map(Number);
-    const start = new Date(y, m - 1, d, hh, mm, 0);
-    const end = new Date(start.getTime() + 60 * 60000);
-    const pad = n => String(n).padStart(2, '0');
-    const fmt = dt =>
-      `${dt.getFullYear()}${pad(dt.getMonth() + 1)}${pad(dt.getDate())}T${pad(dt.getHours())}${pad(dt.getMinutes())}00`;
-
-    const title = `Turno ${br.name} — ${cleanName}`;
-    const location = br.address;
-    const details =
-      `Código de reserva: ${b.id}\n` +
-      `Sucursal: ${br.name} (${br.shortAddress})\n` +
-      `Servicio: ${cleanName}\n` +
-      `Estilista: ${b.professional}\n` +
-      `Seña 10%: ${S.formatMoney(b.depositAmount || 0)}\n` +
-      `WhatsApp HALO: ${S.CONFIG.whatsappDisplay}`;
-
-    const gcalUrl =
-      `https://calendar.google.com/calendar/render?action=TEMPLATE` +
-      `&text=${encodeURIComponent(title)}` +
-      `&dates=${fmt(start)}/${fmt(end)}` +
-      `&ctz=America/Argentina/Cordoba` +
-      `&location=${encodeURIComponent(location)}` +
-      `&details=${encodeURIComponent(details)}`;
-
-    const escIcs = s => String(s).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
-    const icsContent = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//HALO Estilistas//Turnos//ES',
-      'BEGIN:VEVENT',
-      `UID:${b.id}@haloestilistas`,
-      `DTSTART;TZID=America/Argentina/Cordoba:${fmt(start)}`,
-      `DTEND;TZID=America/Argentina/Cordoba:${fmt(end)}`,
-      `SUMMARY:${escIcs(title)}`,
-      `LOCATION:${escIcs(location)}`,
-      `DESCRIPTION:${escIcs(details)}`,
-      'END:VEVENT',
-      'END:VCALENDAR'
-    ].join('\r\n');
-
-    return { gcalUrl, icsContent };
-  }
-
   function renderConfirmation(container) {
     const b = bookingState.lastBooking;
     const br = S.getBranchById(b.branchId);
@@ -1041,8 +994,6 @@
       `¿Me pasan el alias para abonar la seña? ¡Gracias!`;
 
     const waUrl = S.buildWhatsAppUrl(waText);
-    const { gcalUrl, icsContent } = buildCalendarLinks(b, srv, br);
-    const isIOS = /iPad|iPhone|iPod/i.test(navigator.userAgent);
 
     container.innerHTML = `
       <div>
@@ -1065,31 +1016,12 @@
           <a href="${waUrl}" target="_blank" rel="noopener" class="btn-halo btn-halo-dark btn-halo-sm btn-halo-block">
             Enviar a WhatsApp y pedir alias <span class="btn-arrow" aria-hidden="true">→</span>
           </a>
-          ${isIOS
-            ? '<button type="button" class="btn-halo btn-halo-beige btn-halo-sm btn-halo-block" id="btnDownloadIcs">Agregar a mi Calendario (iPhone)</button>'
-            : `<a href="${gcalUrl}" target="_blank" rel="noopener" class="btn-halo btn-halo-beige btn-halo-sm btn-halo-block">Agregar a Google Calendar</a>`
-          }
           <button type="button" class="btn-halo btn-halo-outline-dark btn-halo-sm btn-halo-block" id="btnNewBooking">
             Sacar otro turno
           </button>
         </div>
       </div>
     `;
-
-    const icsBtn = document.getElementById('btnDownloadIcs');
-    if (icsBtn) {
-      icsBtn.addEventListener('click', () => {
-        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `turno-halo-${b.date}.ics`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      });
-    }
 
     document.getElementById('btnNewBooking').addEventListener('click', () => {
       bookingState.lastBooking = null;

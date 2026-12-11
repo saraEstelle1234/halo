@@ -39,6 +39,9 @@ create index if not exists idx_halo_bookings_date on public.halo_bookings (date)
 create index if not exists idx_halo_bookings_branch on public.halo_bookings (branch_id);
 create index if not exists idx_halo_blocks_date on public.halo_blocks (date);
 
--- RLS habilitado (las funciones serverless de Vercel acceden con SUPABASE_SERVICE_ROLE_KEY)
+-- RLS habilitado + permisos explícitos para service_role (usado por Vercel API)
 alter table public.halo_bookings enable row level security;
 alter table public.halo_blocks enable row level security;
+
+grant all on table public.halo_bookings to service_role;
+grant all on table public.halo_blocks to service_role;
