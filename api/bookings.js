@@ -101,6 +101,17 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({ ok: true, booking: saved[0] ? fromRow(saved[0]) : body });
     }
 
+    if (req.method === 'DELETE') {
+      const id = req.query?.id;
+      if (!id) return res.status(400).json({ error: 'Missing id' });
+      const r = await fetch(`${base}?id=eq.${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+        headers
+      });
+      if (!r.ok) throw new Error(await r.text());
+      return res.status(200).json({ ok: true });
+    }
+
     return res.status(405).json({ error: 'Method not allowed' });
   } catch (err) {
     return res.status(500).json({ error: err.message || 'Supabase error' });

@@ -2415,6 +2415,74 @@ button, input, select, textarea {
 .status-manual { background: #F5F5F4; color: var(--halo-black); }
 .status-cancelado { background: #F6ECEC; color: #7A2323; }
 
+.booking-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-dark-soft);
+}
+
+.bk-act-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(26, 26, 26, 0.24);
+  background: var(--halo-stone);
+  color: var(--halo-black);
+  font-family: var(--font-subtitle);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.bk-act-btn:hover {
+  background: var(--halo-black);
+  border-color: var(--halo-black);
+  color: var(--halo-stone);
+}
+
+.bk-act-confirm {
+  background: var(--halo-black);
+  border-color: var(--halo-black);
+  color: var(--halo-stone);
+}
+
+.bk-act-confirm:hover {
+  background: var(--halo-gold);
+  border-color: var(--halo-gold);
+}
+
+.bk-act-delete {
+  border-color: rgba(139, 46, 46, 0.42);
+  color: #8B2E2E;
+  background: #FDF7F7;
+}
+
+.bk-act-delete:hover {
+  background: #8B2E2E;
+  border-color: #8B2E2E;
+  color: #FFFFFF;
+}
+
+.btn-halo-danger {
+  border-color: #8B2E2E;
+  background: #FDF7F7;
+  color: #8B2E2E;
+  backdrop-filter: none;
+}
+
+.btn-halo-danger:hover:not(:disabled) {
+  background: #8B2E2E;
+  border-color: #8B2E2E;
+  color: #FFFFFF;
+}
+
 .sector-chip {
   padding: 2px 8px;
   font-size: 0.72rem;

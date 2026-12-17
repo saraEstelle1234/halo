@@ -96,6 +96,14 @@ const server = http.createServer(async (req, res) => {
       }
       return sendJson(res, 200, { ok: true });
     }
+    if (req.method === 'DELETE') {
+      const id = url.searchParams.get('id');
+      if (id) {
+        db.bookings = db.bookings.filter(b => b.id !== id);
+        writeDb(db);
+      }
+      return sendJson(res, 200, { ok: true });
+    }
   }
 
   // API Bloqueos

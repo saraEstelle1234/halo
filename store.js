@@ -579,12 +579,13 @@ window.HaloStore = (function () {
     }
   }
 
-  function pushCloudBooking(method, payload) {
+  function pushCloudBooking(method, payload, queryId) {
     if (window.location.protocol === 'file:') return Promise.resolve();
-    return fetch('/api/bookings', {
+    const endpoint = queryId ? `/api/bookings?id=${encodeURIComponent(queryId)}` : '/api/bookings';
+    return fetch(endpoint, {
       method,
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
+      ...(payload ? { body: JSON.stringify(payload) } : {})
     }).catch(() => {});
   }
 
@@ -910,6 +911,13 @@ window.HaloStore = (function () {
     return updateBooking(id, { status: 'cancelado' });
   }
 
+  function deleteBooking(id) {
+    const next = loadBookings().filter(b => b.id !== id);
+    saveBookings(next);
+    pushCloudBooking('DELETE', null, id);
+    return true;
+  }
+
   function addBlock(block) {
     const list = loadBlocks();
     const item = {
@@ -990,7 +998,7 @@ window.HaloStore = (function () {
     loadBookings, loadBlocks, getBranchById, getBranchStylists, getAllStylists,
     getServiceById, formatMoney, calculatePricing,
     isBranchOpenOnDate, isSlotBlocked, isDayFullyClosed, getAvailableSlots,
-    addBooking, updateBooking, cancelBooking, addBlock, removeBlock,
+    addBooking, updateBooking, cancelBooking, deleteBooking, addBlock, removeBlock,
     buildWhatsAppUrl, formatDateLong,
     getAdminCredentials, changeAdminCredentials, loginAdmin, isAdminLoggedIn, logoutAdmin
   };

@@ -260,8 +260,16 @@
 
     document.getElementById('btnCancelBooking').addEventListener('click', () => {
       const id = document.getElementById('editId').value;
-      if (!confirm('¿Seguro que querés cancelar este turno? El horario volverá a quedar libre en la web.')) return;
+      if (!confirm('¿Marcar este turno como cancelado? El horario volverá a quedar libre en la web.')) return;
       S.cancelBooking(id);
+      document.getElementById('editModal').classList.remove('open');
+      renderAll();
+    });
+
+    document.getElementById('btnDeleteBooking').addEventListener('click', () => {
+      const id = document.getElementById('editId').value;
+      if (!confirm('¿Eliminar este turno definitivamente de la agenda y de la base de datos? Esta acción no se puede deshacer.')) return;
+      S.deleteBooking(id);
       document.getElementById('editModal').classList.remove('open');
       renderAll();
     });
@@ -490,6 +498,11 @@
         ? 'pendiente'
         : b.status;
 
+    const cleanPhone = (b.clientPhone || '').replace(/\D/g, '');
+    const waPhone = cleanPhone.startsWith('54') ? cleanPhone : '549' + cleanPhone;
+    const waMsg = `Hola ${b.clientName}! Te escribimos de ${br.name} por tu turno del ${S.formatDateLong(b.date)} a las ${b.time} hs (${srv ? srv.name : ''}).`;
+    const waHref = `https://wa.me/${waPhone}?text=${encodeURIComponent(waMsg)}`;
+
     return `
       <div class="booking-item ${b.status === 'cancelado' ? 'cancelled' : ''}" style="border-left-color: ${sec.color};" data-open-booking="${b.id}">
         <div class="booking-item-head">
@@ -499,11 +512,18 @@
         <div style="font-size:0.86rem;font-weight:300;margin-bottom:6px;">
           ${srv ? srv.name : b.serviceId}
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:0.78rem;font-weight:300;color:rgba(28,28,27,0.72);">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:0.78rem;font-weight:300;color:rgba(28,28,27,0.72);margin-bottom:10px;">
           <span class="sector-chip" style="background:${sec.bg};color:${sec.color};">${br.short}</span>
-          <span>Estilista: <strong>${b.professional || S.ANY_STYLIST}</strong></span>
           <span>Tel: ${b.clientPhone}</span>
           ${b.notes ? `<span>· ${b.notes}</span>` : ''}
+        </div>
+        <div class="booking-item-actions">
+          ${b.status === 'pendiente_seña'
+            ? `<button type="button" class="bk-act-btn bk-act-confirm" data-act-confirm="${b.id}">✓ Confirmar seña</button>`
+            : ''}
+          <button type="button" class="bk-act-btn" data-act-edit="${b.id}">Editar / Mover</button>
+          <a href="${waHref}" target="_blank" rel="noopener" class="bk-act-btn" data-act-wa="1">WhatsApp</a>
+          <button type="button" class="bk-act-btn bk-act-delete" data-act-delete="${b.id}">Eliminar</button>
         </div>
       </div>
     `;
@@ -511,7 +531,40 @@
 
   function bindBookingCardClicks(container) {
     container.querySelectorAll('[data-open-booking]').forEach(el => {
-      el.addEventListener('click', () => openEditModal(el.getAttribute('data-open-booking')));
+      el.addEventListener('click', e => {
+        if (e.target.closest('.booking-item-actions')) return;
+        openEditModal(el.getAttribute('data-open-booking'));
+      });
+    });
+
+    container.querySelectorAll('[data-act-confirm]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const id = btn.getAttribute('data-act-confirm');
+        try {
+          S.updateBooking(id, { status: 'seña_pagada', depositPaid: true });
+          renderAll();
+        } catch (err) {
+          alert(err.message);
+        }
+      });
+    });
+
+    container.querySelectorAll('[data-act-edit]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        openEditModal(btn.getAttribute('data-act-edit'));
+      });
+    });
+
+    container.querySelectorAll('[data-act-delete]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const id = btn.getAttribute('data-act-delete');
+        if (!confirm('¿Eliminar este turno definitivamente? El horario quedará libre al instante.')) return;
+        S.deleteBooking(id);
+        renderAll();
+      });
     });
   }
 
