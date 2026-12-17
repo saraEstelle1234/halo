@@ -336,11 +336,6 @@
           </div>
 
           <div class="location-item">
-            <span>Equipo de Estilistas</span>
-            <p>${br.stylists.join(' · ')}</p>
-          </div>
-
-          <div class="location-item">
             <span>Teléfonos / WhatsApp</span>
             <p class="location-phones">
               <span class="phone-line"><small>Call Center (turnos):</small> <a href="https://wa.me/${S.CONFIG.whatsappNumber}" target="_blank" rel="noopener">${S.CONFIG.whatsappDisplay}</a></span>
@@ -549,10 +544,6 @@
       document.getElementById('sumDeposit'),
       srv ? `${S.formatMoney(pricing.deposit)} (10%)` : '—'
     );
-    setSummaryVal(
-      document.getElementById('sumProfessional'),
-      bookingState.professional || S.ANY_STYLIST
-    );
 
     const dtText = bookingState.selectedDate && bookingState.selectedTime
       ? `${S.formatDateLong(bookingState.selectedDate)} · ${bookingState.selectedTime} hs`
@@ -569,7 +560,7 @@
       } else if (bookingState.step === 1) {
         ctaWrap.style.display = 'block';
         btnSummaryNext.disabled = !bookingState.selectedServiceId;
-        btnSummaryNext.innerHTML = 'ELEGIR ESTILISTA, DÍA Y HORA <span class="btn-arrow" aria-hidden="true">→</span>';
+        btnSummaryNext.innerHTML = 'ELEGIR DÍA Y HORARIO <span class="btn-arrow" aria-hidden="true">→</span>';
       } else if (bookingState.step === 2) {
         ctaWrap.style.display = 'block';
         btnSummaryNext.disabled = !(bookingState.selectedDate && bookingState.selectedTime);
@@ -695,10 +686,7 @@
     const srv = S.getServiceById(bookingState.selectedServiceId);
     if (!srv) { bookingState.step = 1; renderBooking(); return; }
 
-    const stylists = S.getBranchStylists(br.id);
-    if (!stylists.includes(bookingState.professional)) {
-      bookingState.professional = S.ANY_STYLIST;
-    }
+    bookingState.professional = S.ANY_STYLIST;
 
     const monthLabel = new Date(bookingState.calYear, bookingState.calMonth, 1).toLocaleDateString('es-AR', {
       month: 'long', year: 'numeric'
@@ -750,21 +738,10 @@
 
     container.innerHTML = `
       <div>
-        <h3 class="bk-step-title">2. Estilista, día y horario</h3>
+        <h3 class="bk-step-title">2. Día y horario</h3>
         <p class="bk-step-sub">${srv.isMultiDayPack
-          ? `Este pack incluye varios trabajos en días diferentes. Elegí estilista y tu primera sesión en ${br.name}.`
+          ? `Este pack incluye varios trabajos en días diferentes. Elegí el día y horario de tu primera sesión en ${br.name}.`
           : `${br.name} · ${br.hoursLabel}. Duración estimada: ${srv.duration}.`}</p>
-
-        <div class="stylist-picker-box">
-          <span class="stylist-picker-label">¿Con quién querés atenderte en ${br.short}?</span>
-          <div class="stylist-pills">
-            ${stylists.map(st => `
-              <button type="button" class="halo-tab ${bookingState.professional === st ? 'active' : ''}" data-pick-stylist="${escapeHtml(st)}">
-                ${escapeHtml(st)}
-              </button>
-            `).join('')}
-          </div>
-        </div>
 
         <div class="cal-header">
           <div class="cal-title">${monthLabel}</div>
@@ -786,7 +763,7 @@
               Horarios en ${br.short} para el ${S.formatDateLong(bookingState.selectedDate)}
             </p>
             ${daySlots.length === 0
-              ? '<div class="alert alert-danger">No quedan horarios libres para esta selección. Probá otro día o elegí "Cualquiera disponible".</div>'
+              ? '<div class="alert alert-danger">No quedan horarios libres para este día. Probá con otra fecha.</div>'
               : renderSlotGroup(`Mañana (${String(br.startHour).padStart(2, '0')}:00 a 13:30)`, morningSlots) +
                 renderSlotGroup(`Tarde / Noche (14:00 a ${String(br.endHour - 1).padStart(2, '0')}:30)`, afternoonSlots)
             }
@@ -798,14 +775,6 @@
         <button type="button" class="btn-halo btn-halo-outline-dark btn-halo-sm" id="btnBack2">← Cambiar servicio</button>
       </div>
     `;
-
-    container.querySelectorAll('[data-pick-stylist]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        bookingState.professional = btn.getAttribute('data-pick-stylist');
-        bookingState.selectedTime = null;
-        renderBooking();
-      });
-    });
 
     document.getElementById('calPrev').addEventListener('click', () => {
       bookingState.calMonth--;
@@ -904,7 +873,7 @@
       </div>
 
       <div class="step-actions">
-        <button type="button" class="btn-halo btn-halo-outline-dark btn-halo-sm" id="btnBack3">← Cambiar estilista / horario</button>
+        <button type="button" class="btn-halo btn-halo-outline-dark btn-halo-sm" id="btnBack3">← Cambiar día / horario</button>
         <span style="font-size:0.78rem;font-weight:300;color:rgba(26,26,26,0.68);">La seña del 10% se abona por transferencia al Call Center</span>
       </div>
     `;
@@ -985,7 +954,6 @@
       `• Nombre: ${b.clientName}\n` +
       `• Teléfono: ${b.clientPhone}\n` +
       `• Servicio: ${cleanName || b.serviceId}\n` +
-      `• Estilista preferido: ${b.professional}\n` +
       `• Fecha: ${S.formatDateLong(b.date)}\n` +
       `• Horario: ${b.time} hs\n` +
       `• Valor estimado: ${S.formatMoney(b.totalAmount || 0)}\n` +
@@ -1007,7 +975,6 @@
           <div><span>Sucursal</span><strong>${br.name} · ${br.shortAddress}</strong></div>
           <div><span>Servicio</span><strong>${cleanName || b.serviceId}</strong></div>
           <div><span>Valor / Seña (10%)</span><strong>${S.formatMoney(b.totalAmount || 0)} · Seña ${S.formatMoney(b.depositAmount || 0)}</strong></div>
-          <div><span>Estilista preferido</span><strong>${b.professional}</strong></div>
           <div><span>Día y Horario</span><strong style="text-transform:capitalize;">${S.formatDateLong(b.date)} · ${b.time} hs</strong></div>
           ${b.notes ? `<div><span>Detalle / Aditivo</span><strong>${escapeHtml(b.notes)}</strong></div>` : ''}
         </div>
